@@ -3,7 +3,9 @@
   "writes": 0,
   "lost": 0,
   "last_kill": null,
-  "meals": 0,
-  "fed_at": null,
-  "fed_by": []
+  "meals": 1,
+  "fed_at": "2026-12-24T06:14:34+00:00",
+  "fed_by": [
+    "aryaMehta26"
+  ]
 }
