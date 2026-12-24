@@ -1,8 +1,14 @@
 {
-  "kills": 0,
-  "writes": 0,
+  "kills": 1,
+  "writes": 34719,
   "lost": 0,
-  "last_kill": null,
+  "last_kill": {
+    "by": "aryaMehta26",
+    "at": "2026-12-24T06:14:55+00:00",
+    "acked": 34719,
+    "lost": 0,
+    "recovery_ms": 5.383
+  },
   "meals": 1,
   "fed_at": "2026-12-24T06:14:34+00:00",
   "fed_by": [
