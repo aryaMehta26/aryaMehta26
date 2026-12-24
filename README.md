@@ -18,35 +18,53 @@ Also in my projects: gRPC, dbt, Great Expectations, OpenLineage, LLVM, XGBoost, 
 
 ## Featured projects
 
-### StrataDB
+<table><tr><td>
 
-<a href="https://github.com/aryaMehta26/StrataDB"><img src="assets/stratadb.svg" alt="Each write goes to the log and to memory. The process is killed, memory is lost, and the log replays every write." width="100%"></a>
+<a href="https://github.com/aryaMehta26/StrataDB"><img src="assets/stratadb.svg" alt="StrataDB. Writes go to the log and to memory. The process is killed, memory is lost, and the log replays every write. 1,000 forced kills in CI, 0 acknowledged writes lost, 31.8x durable write throughput with 80 writers." width="100%"></a>
 
 [StrataDB](https://github.com/aryaMehta26/StrataDB) is a key-value storage engine I wrote from scratch in Go. A CI job kills it with SIGKILL and restarts it 1,000 times, and it hasn't lost an acknowledged write ([transcript](https://github.com/aryaMehta26/StrataDB/blob/HEAD/benchmarks/crash-recovery.txt)). Letting concurrent writers share one fsync raised durable write throughput 31.8x with 80 writers ([benchmark](https://github.com/aryaMehta26/StrataDB/blob/HEAD/benchmarks/group-commit.txt)). Cold tables can live in S3 and are read by byte range.
 
-### CloudGate
+</td></tr></table>
 
-<a href="https://github.com/aryaMehta26/CloudGate-Distributed-API-GATEWAY"><img src="assets/cloudgate.svg" alt="Requests pass a rate limiter to three upstreams. Requests over the limit are rejected with a 429." width="100%"></a>
+<br>
+
+<table><tr><td>
+
+<a href="https://github.com/aryaMehta26/CloudGate-Distributed-API-GATEWAY"><img src="assets/cloudgate.svg" alt="CloudGate. Requests from three tenants reach a gate. The flooding tenant gets 429s while the others reach their upstreams. 11,240 requests a second at 47.1 ms p99 on one replica." width="100%"></a>
 
 [CloudGate](https://github.com/aryaMehta26/CloudGate-Distributed-API-GATEWAY) is a multi-tenant API gateway in Go. It stops one noisy tenant or one failing service from taking everyone else down, using Redis rate limits, circuit breakers and a concurrency cap per tenant. One replica on an M2 Pro handled 11,240 requests a second at 47.1 ms p99.
 
-### PassPilot
+</td></tr></table>
 
-<a href="https://github.com/aryaMehta26/passpilot"><img src="assets/passpilot.svg" alt="An agent proposes compiler passes, compiles, times the result and learns from it. Its best results beat clang -O3 by 23% on crc32, 12% on sieve and 4% on quicksort." width="100%"></a>
+<br>
+
+<table><tr><td>
+
+<a href="https://github.com/aryaMehta26/passpilot"><img src="assets/passpilot.svg" alt="PassPilot. An agent stacks five LLVM passes, then races clang -O3 on quicksort: 0.229 s against 0.240 s. Its best results beat -O3 by 1.23x on crc32, 1.12x on sieve and 1.04x on quicksort." width="100%"></a>
 
 [PassPilot](https://github.com/aryaMehta26/passpilot) is an AI agent that chooses LLVM optimization passes by reading the compiler's own feedback. The chart shows its three best results out of 12 C programs. The repo compares it with random search, a genetic algorithm and a learned cost model on the same budget, including the programs where it loses to `-O3`.
 
-### GridSite
+</td></tr></table>
 
-<a href="https://github.com/aryaMehta26/gridsite"><img src="assets/gridsite.svg" alt="A map of industrial sites in the Bay Area and Stockton, colored by how good each one is for an electric truck depot." width="100%"></a>
+<br>
 
-[GridSite](https://github.com/aryaMehta26/gridsite) finds places to charge electric trucks. A Python pipeline scores nearly 1,400 industrial sites by distance to high-voltage substations and freeways, and refreshes every week. Every dot above is a real site. [Open the live map](https://aryamehta26.github.io/gridsite/).
+<table><tr><td>
 
-### Fraud Intelligence
+<a href="https://github.com/aryaMehta26/gridsite"><img src="assets/gridsite.svg" alt="GridSite. A 3D map of the Bay Area and Stockton. Each column is the best truck-charging site in that square, taller and brighter when it scores higher." width="100%"></a>
 
-<a href="https://github.com/aryaMehta26/Graph-Based-Fraud-Intelligence-Platform"><img src="assets/fraud.svg" alt="A graph of accounts where a laundering ring lights up. Graph features raise PR-AUC from 0.30 to 0.46." width="100%"></a>
+[GridSite](https://github.com/aryaMehta26/gridsite) finds places to charge electric trucks. A Python pipeline scores nearly 1,400 industrial sites by distance to high-voltage substations and freeways, and refreshes every week. Each column above is the best real site in its square. [Open the live map](https://aryamehta26.github.io/gridsite/).
+
+</td></tr></table>
+
+<br>
+
+<table><tr><td>
+
+<a href="https://github.com/aryaMehta26/Graph-Based-Fraud-Intelligence-Platform"><img src="assets/fraud.svg" alt="Fraud Intelligence. A laundering ring of six accounts lifts out of a transaction graph. 31.9M synthetic transactions. Graph features raise PR-AUC from 0.30 to 0.46." width="100%"></a>
 
 [Fraud Intelligence](https://github.com/aryaMehta26/Graph-Based-Fraud-Intelligence-Platform) is a team capstone that models 31.9M synthetic bank transactions as a Neo4j graph. Laundering rings are easier to spot by who is connected to whom, and adding graph features to XGBoost raised PR-AUC from 0.30 to 0.46.
+
+</td></tr></table>
 
 ## Try it
 
