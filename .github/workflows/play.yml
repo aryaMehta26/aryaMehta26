@@ -1,0 +1,53 @@
+name: Visitor play
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  play:
+    # Only these two exact titles do anything. Nothing the visitor types is ever run or printed.
+    if: github.event.issue.title == 'Kill the database' || github.event.issue.title == 'Feed the cat'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PLAYER: ${{ github.event.issue.user.login }}
+      ISSUE: ${{ github.event.issue.number }}
+      ACTION: ${{ github.event.issue.title == 'Kill the database' && 'kill' || 'feed' }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        if: env.ACTION == 'kill'
+        with:
+          go-version-file: crash/go.mod
+          cache-dependency-path: crash/go.sum
+      - name: Kill StrataDB and recover it
+        if: env.ACTION == 'kill'
+        working-directory: crash
+        run: go build -o "$RUNNER_TEMP/crash" . && "$RUNNER_TEMP/crash" > "$RUNNER_TEMP/result.json" && cat "$RUNNER_TEMP/result.json"
+      - name: Record it and redraw the card
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          args=("$ACTION"); [ "$ACTION" = kill ] && args+=("$RUNNER_TEMP/result.json")
+          for try in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/play.py "${args[@]}" "$RUNNER_TEMP/reply.md"
+            git add assets data
+            git commit -qm "Visitor play: $ACTION (#$ISSUE)"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 5 + 1)) # someone else got there first
+          done
+          exit 1
+      - name: Reply and close
+        run: |
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md"
+          gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY"
+      - name: Say so if it broke
+        if: failure()
+        run: gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "This run failed, so nothing was counted. The log is at $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
