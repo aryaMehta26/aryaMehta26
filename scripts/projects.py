@@ -9,6 +9,16 @@ def mix(a, b, t):
     a, b = (tuple(int(c[i:i+2], 16) for i in (1, 3, 5)) for c in (a, b))
     return "#%02x%02x%02x" % tuple(round(p + (q - p) * t) for p, q in zip(a, b))
 
+def defs(c):
+    return f'''<defs><radialGradient id="glow" cx=".42" cy=".58" r=".55"><stop stop-color="{c}" stop-opacity=".17"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>
+<linearGradient id="gt" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="{c}" stop-opacity=".12"/><stop offset="1" stop-color="{c}" stop-opacity=".2"/></linearGradient>
+<linearGradient id="gl" x2="0" y2="1"><stop stop-color="{c}" stop-opacity=".3"/><stop offset="1" stop-color="{c}" stop-opacity=".07"/></linearGradient>
+<linearGradient id="gr" x2="0" y2="1"><stop stop-color="{c}" stop-opacity=".18"/><stop offset="1" stop-color="{c}" stop-opacity=".04"/></linearGradient>
+<linearGradient id="tile" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".15"/><stop offset=".45" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="{c}" stop-opacity=".12"/></linearGradient>
+<linearGradient id="rim" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".6"/><stop offset=".4" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="{c}" stop-opacity=".55"/></linearGradient>
+<linearGradient id="glint"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<pattern id="sq" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>'''
+
 class Iso:
     """x runs down to the right, y runs down to the left, z is up."""
     def __init__(s, cx, cy, u): s.cx, s.cy, s.u = cx, cy, u
@@ -49,14 +59,7 @@ class Panel:
         for i, (label, a, b, c) in enumerate(items):
             s.b += s.show(f'<circle cx="56" cy="{H-51}" r="7" fill="{c}"/>' + text(label, 76, H - 42, 26, "sans", PAPER), a, b, i == len(items) - 1)
     def write(s, file, tiles, title):
-        c = s.c; bg = f'''<defs><radialGradient id="glow" cx=".42" cy=".58" r=".55"><stop stop-color="{c}" stop-opacity=".17"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>
-<linearGradient id="gt" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="{c}" stop-opacity=".12"/><stop offset="1" stop-color="{c}" stop-opacity=".2"/></linearGradient>
-<linearGradient id="gl" x2="0" y2="1"><stop stop-color="{c}" stop-opacity=".3"/><stop offset="1" stop-color="{c}" stop-opacity=".07"/></linearGradient>
-<linearGradient id="gr" x2="0" y2="1"><stop stop-color="{c}" stop-opacity=".18"/><stop offset="1" stop-color="{c}" stop-opacity=".04"/></linearGradient>
-<linearGradient id="tile" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".15"/><stop offset=".45" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="{c}" stop-opacity=".12"/></linearGradient>
-<linearGradient id="rim" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".6"/><stop offset=".4" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="{c}" stop-opacity=".55"/></linearGradient>
-<linearGradient id="glint"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<pattern id="sq" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>'''
+        c = s.c; bg = defs(c)
         t = ""
         for i, (v, l1, l2) in enumerate(tiles):
             y = 40 + i * 226; k = min(1, 166 / width(v, 56, "disp"))
@@ -196,4 +199,38 @@ def fraud():
     p.write("fraud.svg", [("31.9M", "synthetic bank", "transactions"), ("0.30", "PR-AUC without", "the graph"), ("0.46", "PR-AUC with", "graph features")],
             "Fraud Intelligence. A laundering ring of six accounts lifts out of a transaction graph. 31.9M synthetic transactions. Graph features raise PR-AUC from 0.30 to 0.46.")
 
-for f in (stratadb, cloudgate, passpilot, gridsite, fraud): f()
+def recovery():
+    """A squat, seen side-on, with the joint angle measured as it happens. The two reps share one clock with the angle chart."""
+    p = Panel("Recovery Monitor", "Checks rehab exercises from video", MINT, 8); g = Iso(560, 392, 42)
+    hold = [(0, 0), (14, 0), (26, 1), (32, 1), (44, 0), (52, 0), (64, 1), (70, 1), (82, 0), (100, 0)]  # 0 standing, 1 bottom of the squat
+    def turn(inner, up, down):
+        p.n += 1; k = f"t{p.n}"
+        p.css += f".{k}{{animation:{k} {p.T}s infinite {INOUT}}}@keyframes {k}{{" + "".join(f"{t}%{{transform:rotate({up + (down - up) * v}deg)}}" for t, v in hold) + "}"
+        return f'<g class="{k}" transform="rotate({down})">{inner}</g>'
+    def body(c, w, op):
+        bone = lambda l: f'<path d="M0 0V{-l}" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>'
+        j = lambda r=9: f'<circle r="{r}" fill="{PAPER}" stroke="{c}" stroke-width="4"/>'
+        arm = f'<g transform="translate(0 -104)">' + turn(bone(52) + f'<g transform="translate(0 -52)">' + turn(bone(48) + '<g transform="translate(0 -48)">' + j(6) + "</g>", -4, -6) + j(7) + "</g>", 172, 58) + j() + "</g>"
+        torso = f'<g transform="translate(0 -92)">' + turn(bone(112) + f'<circle cy="-146" r="23" fill="{c}"/>' + arm, 10, 98) + j() + "</g>"
+        thigh = f'<g transform="translate(0 -88)">' + turn(bone(92) + torso, -10, -88) + j(11) + "</g>"
+        return f'<g opacity="{op}"><path d="M-10 0H34" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>' + turn(bone(88) + thigh, 4, 26) + j() + "</g>"
+    x, y = g.p(3.5, 2.5)
+    people = f'<g transform="translate({x-4:.0f} {y-12:.0f}) scale(.72)">{body(mix(MINT, INK, .55), 13, .8)}</g><g transform="translate({x-22:.0f} {y:.0f}) scale(.72)">{body(MINT, 15, 1)}</g>'
+    p.b += g.glass(-.3, -.3, -.35, 7.6, 5.6, .3, MINT) + g.grid(0, 0, 7, 5) + g.glass(0, 0, 0, 7, 5, 6.2, MINT, people).replace('fill="url(#gt)"', 'fill="none"')
+    # angle chart, drawn from the same timings
+    X, Y, w, h = 48, 236, 236, 150
+    pt = lambda t, v: (X + 20 + (w - 40) * t / 100, Y + 40 + v * 84)
+    d = "M%.1f %.1f" % pt(0, 0)
+    for (t0, v0), (t1, v1) in zip(hold, hold[1:]):
+        (a, b), (c, e) = pt(t0, v0), pt(t1, v1); d += f"C{(a+c)/2:.1f} {b:.1f} {(a+c)/2:.1f} {e:.1f} {c:.1f} {e:.1f}"
+    p.b += f'<rect x="{X}" y="{Y}" width="{w}" height="{h}" rx="18" fill="url(#tile)" stroke="url(#rim)" stroke-width="1.5"/><path d="{d}" stroke="{MINT}" stroke-width="3.5" fill="none" stroke-linecap="round"/>' + text("Knee angle", X, Y - 18, 27)
+    p.css += f".ph{{animation:ph {p.T}s infinite linear}}@keyframes ph{{from{{transform:translateX(0)}}to{{transform:translateX({w-40}px)}}}}"
+    p.b += f'<path class="ph" d="M{X+20} {Y+18}V{Y+h-14}" stroke="{PAPER}" stroke-width="2" stroke-opacity=".8"/>'
+    p.b += text("Reps", X, Y + h + 58, 27)
+    for i, (a, b) in enumerate(((0, 43), (44, 81), (82, 99))): p.b += p.show(text(str(i), X, Y + h + 118, 56, "disp", MINT), a, b, i == 2)
+    p.status([("The video never leaves this box", 0, 99, MINT)])
+    p.write("recovery.svg", [("99.2%", "of exercises", "recognized"), ("5.3", "degrees average", "knee error"), ("6", "AI models, all", "on the device")],
+            "Recovery Monitor. A figure squats inside a glass box while a chart tracks the knee angle and reps are counted. 99.2% of exercises recognized, 5.3 degrees average knee-angle error, 6 AI models running on the device.")
+
+if __name__ == "__main__":
+    for f in (stratadb, cloudgate, passpilot, gridsite, fraud, recovery): f()

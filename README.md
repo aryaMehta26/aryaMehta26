@@ -4,17 +4,19 @@
 
 ## About
 
-I'm a software engineer in the San Francisco Bay Area, working on backend systems, data platforms and applied AI. My recent work includes a storage engine and an API gateway in Go, an AI agent that tunes compiler passes, and fraud detection on a transaction graph.
+I'm Arya, a software engineer in the San Francisco Bay Area. I build backend systems, data platforms and applied AI, and I like the projects where you can measure whether the thing works.
 
-Before that I was a backend engineer at MeteoControl, and I built data pipelines handling 1M+ records a day at Dupat Infotronicx. I'm at San José State for an M.S. in Applied Data Science, and I'm looking for backend, data platform and applied AI roles.
+Lately that has meant a storage engine and an API gateway in Go, an agent that picks compiler passes and gets timed against `clang -O3`, and a team project that runs six AI models on one machine so patients' rehab videos stay off the cloud. Before that I was a backend engineer at MeteoControl, and I built pipelines for 1M+ records a day at Dupat Infotronicx.
+
+I'm at San José State for an M.S. in Applied Data Science, and I'm looking for backend, data platform and applied AI roles.
 
 **[Portfolio](https://arya-mehta.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/arya-mehta-/) · [Medium](https://medium.com/@aryaMehta26) · [Email](mailto:aryamehta456@gmail.com)**
 
-## Tech stack
+<img src="assets/path.svg" alt="2022: data pipelines at Dupat Infotronicx. 2024: backend engineer at MeteoControl. 2025: M.S. in Applied Data Science at San Jose State. 2026: StrataDB and CloudGate in Go. Next: a backend, data or applied AI role." width="100%">
 
-<img src="assets/stack.svg" alt="Languages: Python, Go, Java, TypeScript, JavaScript, C++, Bash. Backend and web: FastAPI, Spring Boot, React, Next.js, Tailwind, Three.js, Vite. Data: Spark, Airflow, PostgreSQL, Redis, MongoDB, Cassandra, Neo4j. AI and ML: PyTorch, LangGraph, LangChain, scikit-learn, Hugging Face, MLflow, Ollama. Infrastructure: Kubernetes, Docker, Helm, GitHub Actions, Prometheus, Grafana, AWS." width="100%">
-
-Also in my projects: gRPC, dbt, Great Expectations, OpenLineage, LLVM, XGBoost, LightGBM, OpenCV, MediaPipe, Streamlit, GSAP, pytest.
+<p align="center">
+<a href="https://arya-mehta.vercel.app/"><img src="assets/danger.svg" alt="Don't click here. It opens my portfolio." width="230"></a>
+</p>
 
 ## Featured projects
 
@@ -50,6 +52,16 @@ Also in my projects: gRPC, dbt, Great Expectations, OpenLineage, LLVM, XGBoost, 
 
 <table><tr><td>
 
+<a href="https://github.com/aryaMehta26/recovery-monitor"><img src="assets/recovery.svg" alt="Recovery Monitor. A figure squats inside a glass box while a chart tracks the knee angle and reps are counted. 99.2% of exercises recognized, 5.3 degrees average knee-angle error, 6 AI models running on the device." width="100%"></a>
+
+[Recovery Monitor](https://github.com/aryaMehta26/recovery-monitor) checks home rehab exercises from video and gives the physiotherapist measurements to review. Everything runs on one HP ZGX Nano, so the video never goes to a cloud AI service. Fine-tuning a vision model on the device took exercise recognition from 63.4% to 99.2% on people it had never seen, and side-view knee angles land within 5.3° of motion capture on average. It's a team project: I built the squat model, the backend and the patient and physio portals.
+
+</td></tr></table>
+
+<br>
+
+<table><tr><td>
+
 <a href="https://github.com/aryaMehta26/gridsite"><img src="assets/gridsite.svg" alt="GridSite. A 3D map of the Bay Area and Stockton. Each column is the best truck-charging site in that square, taller and brighter when it scores higher." width="100%"></a>
 
 [GridSite](https://github.com/aryaMehta26/gridsite) finds places to charge electric trucks. A Python pipeline scores nearly 1,400 industrial sites by distance to high-voltage substations and freeways, and refreshes every week. Each column above is the best real site in its square. [Open the live map](https://aryamehta26.github.io/gridsite/).
@@ -66,6 +78,33 @@ Also in my projects: gRPC, dbt, Great Expectations, OpenLineage, LLVM, XGBoost, 
 
 </td></tr></table>
 
+## Tech stack
+
+<img src="assets/stack.svg" alt="Languages: Python, Go, Java, TypeScript, JavaScript, C++, Bash. Backend and web: FastAPI, Spring Boot, React, Next.js, Tailwind, Three.js, Vite. Data: Spark, Airflow, PostgreSQL, Redis, MongoDB, Cassandra, Neo4j. AI and ML: PyTorch, LangGraph, LangChain, scikit-learn, Hugging Face, MLflow, Ollama. Infrastructure: Kubernetes, Docker, Helm, GitHub Actions, Prometheus, Grafana, AWS." width="100%">
+
+Also in my projects: gRPC, dbt, Great Expectations, OpenLineage, LLVM, XGBoost, LightGBM, OpenCV, MediaPipe, Streamlit, GSAP, pytest.
+
+## All other projects
+
+<p align="center">
+<a href="https://github.com/aryaMehta26/LayoverOS"><img src="assets/card-layover.svg" alt="LayoverOS. Agents that help stranded travelers, with memory that survives a restart. Team hackathon project. Built with LangGraph, MongoDB." width="415"></a>
+<a href="https://github.com/aryaMehta26/pacific-gateway"><img src="assets/card-pacific.svg" alt="Pacific Security Gateway. Screens questions before they reach a company LLM, even harmless ones that add up to a leak. Built with Python, Ollama." width="415"></a>
+<a href="https://github.com/aryaMehta26/data-platform"><img src="assets/card-dataplatform.svg" alt="Data Platform. Batch ETL on Kubernetes with data-quality rules, metrics and runbooks. Built with Airflow, Spark." width="415"></a>
+<a href="https://github.com/aryaMehta26/Automated-Data-Governance-Metadata-Catalog"><img src="assets/card-catalog.svg" alt="Metadata Catalog. Collects dataset metadata, lineage and quality checks automatically. Built with dbt, Great Expectations." width="415"></a>
+<a href="https://github.com/aryaMehta26/multi-step-AI-pipelines"><img src="assets/card-release.svg" alt="AI Release Pipelines. A 12-step agent pipeline that scores whether a release is ready to ship. Built with Next.js, TypeScript." width="415"></a>
+<a href="https://github.com/aryaMehta26/enterprise-rag"><img src="assets/card-rag.svg" alt="Enterprise RAG. Finds the right page in your documents, then answers from it. Built with FastAPI, pgvector, React." width="415"></a>
+<a href="https://github.com/aryaMehta26/TwinMind"><img src="assets/card-twinmind.svg" alt="TwinMind. Listens to a meeting and keeps three suggestions on screen. Built with JavaScript, Whisper." width="415"></a>
+<a href="https://github.com/aryaMehta26/AI-Email-Drafting-Agent"><img src="assets/card-email.svg" alt="Email Drafting Agent. Drafts replies for you to edit and send. Built with React, TypeScript." width="415"></a>
+<a href="https://github.com/aryaMehta26/TrustGuard-AI"><img src="assets/card-trustguard.svg" alt="TrustGuard AI. Finds fake reviews and ranks products by the trusted ones. Built with PySpark, MLlib." width="415"></a>
+<a href="https://github.com/aryaMehta26/WattWise-FL-Federated-Privacy-Preserving-Energy-Forecasts-for-Smart-Buildings"><img src="assets/card-wattwise.svg" alt="WattWise-FL. Forecasts building energy use without pooling the raw data. Built with a teammate. Built with Python, LightGBM." width="415"></a>
+<a href="https://github.com/aryaMehta26/Netflix_popularity_Predicition"><img src="assets/card-netflix.svg" alt="Netflix Popularity. Predicts whether a show will be popular before it airs. Built with scikit-learn." width="415"></a>
+<a href="https://github.com/aryaMehta26/sj-hopes"><img src="assets/card-sjhopes.svg" alt="SJ Hopes. Shelter map and case management for San Jose. Team hackathon project. Built with Spring Boot, Next.js." width="415"></a>
+<a href="https://github.com/aryaMehta26/Hyrzilla"><img src="assets/card-hyrzilla.svg" alt="Hyrzilla. Website for a recruiting and job-search service. Built with React, Vite." width="415"></a>
+<a href="https://github.com/aryaMehta26/portfolio"><img src="assets/card-portfolio.svg" alt="Portfolio. The source of arya-mehta.vercel.app. Built with Next.js, TypeScript." width="415"></a>
+</p>
+
+Three of these are live: [TwinMind](https://twinmindarya.netlify.app), [Hyrzilla](https://hyrzilla.vercel.app) and [my portfolio](https://arya-mehta.vercel.app/).
+
 ## Try it
 
 <a href="https://github.com/aryaMehta26/aryaMehta26/issues/new?title=Kill%20the%20database&body=Press%20the%20green%20button%20to%20submit%20this%20issue.%20A%20GitHub%20Action%20will%20start%20StrataDB%2C%20kill%20it%20in%20the%20middle%20of%20its%20writes%2C%20recover%20it%2C%20and%20reply%20here%20with%20what%20survived."><img src="assets/crash.svg" alt="Kill my database. Click to open an issue that kills a running StrataDB and reports how many writes survived." width="100%"></a>
@@ -73,43 +112,6 @@ Also in my projects: gRPC, dbt, Great Expectations, OpenLineage, LLVM, XGBoost, 
 <a href="https://github.com/aryaMehta26/aryaMehta26/issues/new?title=Feed%20the%20cat&body=Press%20the%20green%20button%20to%20submit%20this%20issue.%20The%20cat%20gets%20a%20meal%20and%20your%20username%20goes%20next%20to%20her%20bowl."><img src="assets/bowl.svg" alt="Feed the cat. Click to open an issue that feeds her and puts your username next to the bowl." width="100%"></a>
 
 Each card opens a prefilled GitHub issue. Submit it, and about a minute later you get a reply and the card updates.
-
-## All other projects
-
-### Data and infrastructure
-
-| Project | What it does | Built with |
-| :-- | :-- | :-- |
-| [Data Platform](https://github.com/aryaMehta26/data-platform) | Batch ETL on Kubernetes with data-quality rules, metrics and runbooks. | Airflow, Spark |
-| [Metadata Catalog](https://github.com/aryaMehta26/Automated-Data-Governance-Metadata-Catalog) | Collects dataset metadata, lineage and quality checks automatically. | dbt, Great Expectations |
-
-### AI and agents
-
-| Project | What it does | Built with |
-| :-- | :-- | :-- |
-| [LayoverOS](https://github.com/aryaMehta26/LayoverOS) | Agents that help stranded travelers, with memory that survives a restart. Team hackathon project. | LangGraph, MongoDB |
-| [Pacific Security Gateway](https://github.com/aryaMehta26/pacific-gateway) | Screens employee questions before they reach a company LLM, including harmless-looking ones that add up to a leak. | Python, Ollama |
-| [AI Release Pipelines](https://github.com/aryaMehta26/multi-step-AI-pipelines) | A 12-step agent pipeline that scores whether a release is ready to ship. | Next.js, TypeScript |
-| [Enterprise RAG](https://github.com/aryaMehta26/enterprise-rag) | Document search and question answering. | FastAPI, React |
-| [TwinMind](https://github.com/aryaMehta26/TwinMind) ([demo](https://twinmindarya.netlify.app)) | Listens to a meeting and keeps three suggestions on screen. | JavaScript, Whisper |
-| [Email Drafting Agent](https://github.com/aryaMehta26/AI-Email-Drafting-Agent) | Drafts replies for you to edit and send. | React, TypeScript |
-
-### Machine learning
-
-| Project | What it does | Built with |
-| :-- | :-- | :-- |
-| [Recovery Monitor](https://github.com/aryaMehta26/recovery-monitor) | Checks rehab exercises from video on a local NVIDIA box. Team project; I built the squat model, the backend and the patient and physio portals. | PyTorch, FastAPI |
-| [TrustGuard AI](https://github.com/aryaMehta26/TrustGuard-AI) | Finds fake reviews and ranks products by trusted ones. | PySpark, MLlib |
-| [WattWise-FL](https://github.com/aryaMehta26/WattWise-FL-Federated-Privacy-Preserving-Energy-Forecasts-for-Smart-Buildings) | Forecasts building energy use without pooling the raw data. Built with a teammate. | Python, LightGBM |
-| [Netflix Popularity](https://github.com/aryaMehta26/Netflix_popularity_Predicition) | Predicts whether a show will be popular before it airs. | scikit-learn |
-
-### Web
-
-| Project | What it does | Built with |
-| :-- | :-- | :-- |
-| [SJ Hopes](https://github.com/aryaMehta26/sj-hopes) | Shelter map and case management for San José. Team hackathon project. | Spring Boot, Next.js |
-| [Hyrzilla](https://github.com/aryaMehta26/Hyrzilla) ([site](https://hyrzilla.vercel.app)) | Website for a recruiting service. | React, Vite |
-| [Portfolio](https://github.com/aryaMehta26/portfolio) ([live](https://arya-mehta.vercel.app/)) | My portfolio site. | Next.js, TypeScript |
 
 ## GitHub activity
 
@@ -121,6 +123,13 @@ Each card opens a prefilled GitHub issue. Submit it, and about a minute later yo
 
 ## Writing
 
-- [I applied to Google SWE Intern for Summer 2026: here's everything that happened](https://medium.com/@aryaMehta26/i-applied-to-google-swe-intern-for-summer-2026-usa-heres-everything-that-happened-dbd0abe41b18)
-- [How Google manages and deploys terabytes of code with thousands of engineers](https://medium.com/@aryaMehta26/%EF%B8%8F-how-google-manages-and-deploys-terabytes-of-code-with-thousands-of-engineers-c9a30f427505)
-- [MCP: why Model Context Protocol is the future](https://medium.com/@aryaMehta26/mcp-the-backbone-of-next-gen-ai-systems-why-model-context-protocol-is-the-future-d946fb6b7889)
+<a href="https://medium.com/@aryaMehta26/i-applied-to-google-swe-intern-for-summer-2026-usa-heres-everything-that-happened-dbd0abe41b18"><img src="assets/post-google.svg" alt="Article: I applied to Google SWE Intern for Summer 2026. Here is everything that happened." width="100%"></a>
+
+<p align="center">
+<a href="https://medium.com/@aryaMehta26/%EF%B8%8F-how-google-manages-and-deploys-terabytes-of-code-with-thousands-of-engineers-c9a30f427505"><img src="assets/post-monorepo.svg" alt="Article: How Google manages and deploys terabytes of code with thousands of engineers." width="415"></a>
+<a href="https://medium.com/@aryaMehta26/most-developers-miss-this-simple-frontend-security-trick-secure-headers-29a9cf231094"><img src="assets/post-headers.svg" alt="Article: Most developers miss this simple frontend security trick: secure headers." width="415"></a>
+<a href="https://medium.com/@aryaMehta26/decoding-the-next-big-hit-how-we-built-a-crystal-ball-for-netflix-content-before-it-airs-7ba73ec5f2b6"><img src="assets/post-netflix.svg" alt="Article: How I built a crystal ball for Netflix content before it airs." width="415"></a>
+<a href="https://medium.com/@aryaMehta26/winning-sj-hacks-2025-building-sj-hope-navigator-a-platform-to-connect-shelter-support-and-f3a2c6cad61c"><img src="assets/post-sjhopes.svg" alt="Article: Building SJ Hopes at SJ Hacks 2025." width="415"></a>
+</p>
+
+[More on Medium](https://medium.com/@aryaMehta26)
