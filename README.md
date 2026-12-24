@@ -42,7 +42,7 @@ Also in my projects: gRPC, dbt, Great Expectations, OpenLineage, LLVM, XGBoost, 
 
 <a href="https://github.com/aryaMehta26/passpilot"><img src="assets/passpilot.svg" alt="PassPilot. An agent stacks five LLVM passes, then races clang -O3 on quicksort: 0.229 s against 0.240 s. Its best results beat -O3 by 1.23x on crc32, 1.12x on sieve and 1.04x on quicksort." width="100%"></a>
 
-[PassPilot](https://github.com/aryaMehta26/passpilot) is an AI agent that chooses LLVM optimization passes by reading the compiler's own feedback. The chart shows its three best results out of 12 C programs. The repo compares it with random search, a genetic algorithm and a learned cost model on the same budget, including the programs where it loses to `-O3`.
+[PassPilot](https://github.com/aryaMehta26/passpilot) is an AI agent that chooses LLVM optimization passes by reading the compiler's own feedback. The three speedups above are its best results out of 12 C programs. The repo compares it with random search, a genetic algorithm and a learned cost model on the same budget, including the programs where it loses to `-O3`.
 
 </td></tr></table>
 
